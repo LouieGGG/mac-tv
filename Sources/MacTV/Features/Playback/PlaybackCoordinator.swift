@@ -206,7 +206,7 @@ final class PlaybackCoordinator: NSObject, ObservableObject {
         web.uiDelegate = self
         web.navigationDelegate = self
         web.underPageBackgroundColor = .black
-        web.isInspectable = true
+        if #available(macOS 13.3, *) { web.isInspectable = true }
         return web
     }
 
@@ -713,7 +713,7 @@ extension PlaybackCoordinator: WKUIDelegate {
         child.uiDelegate = self
         child.navigationDelegate = self
         child.underPageBackgroundColor = .black
-        child.isInspectable = webView.isInspectable
+        if #available(macOS 13.3, *) { child.isInspectable = webView.isInspectable }
         webView.pauseAllMediaPlayback(completionHandler: nil)
         tv?.setWebTyping(false)
         tv?.playerFailure = nil

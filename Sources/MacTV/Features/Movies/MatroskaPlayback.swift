@@ -22,7 +22,7 @@ final class MatroskaPlayback: NSObject, @unchecked Sendable {
 
     let videoLayer: AVSampleBufferDisplayLayer
     /// The layer's renderer, held directly so the decoding queue never goes through the layer.
-    private let videoRenderer: AVSampleBufferVideoRenderer
+    private let videoRenderer: AVSampleBufferDisplayLayer
     var layer: CALayer { videoLayer }
     private(set) var duration: Double
     private(set) var failure: String?
@@ -76,7 +76,7 @@ final class MatroskaPlayback: NSObject, @unchecked Sendable {
         let (reader, video, videoFormat, audio, subtitles) = (opened.reader, opened.video, opened.videoFormat,
                                                               opened.audio, opened.subtitles)
         videoLayer = AVSampleBufferDisplayLayer()
-        videoRenderer = videoLayer.sampleBufferRenderer
+        videoRenderer = videoLayer // the layer is its own renderer before macOS 14
         self.reader = reader
         self.video = video
         self.videoFormat = videoFormat
