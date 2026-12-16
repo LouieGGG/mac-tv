@@ -60,10 +60,10 @@ struct LaunchCover: View {
         }
         .foregroundStyle(.white)
         .onAppear(perform: playEnter)
-        .onChange(of: ready) { _, isReady in
+        .onChange(of: ready) { isReady in
             if isReady { playReveal() }
         }
-        .onChange(of: canceling) { _, isCanceling in
+        .onChange(of: canceling) { isCanceling in
             if isCanceling { playCancel() }
         }
     }

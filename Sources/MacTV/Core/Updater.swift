@@ -76,7 +76,11 @@ final class Updater: ObservableObject {
         }
     }
 
+    /// Off in the Ventura build: upstream releases need macOS 14 and would replace this app.
+    private static let updatesEnabled = false
+
     func start() {
+        guard Self.updatesEnabled else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(20))
             self.check()
@@ -110,6 +114,7 @@ final class Updater: ObservableObject {
     }
 
     func check() {
+        guard Self.updatesEnabled else { state = .upToDate; return }
         switch state {
         case .checking, .downloading, .ready, .installing: return
         default: break

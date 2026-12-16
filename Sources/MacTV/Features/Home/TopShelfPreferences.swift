@@ -133,7 +133,7 @@ struct TopShelfPreferencesSheet: View {
                 }
                 .frame(height: min(600, max(280, canvas.height - 430)))
                 .onAppear { proxy.scrollTo(panel.row, anchor: .center) }
-                .onChange(of: panel.row) { _, row in withAnimation(reduceMotion ? nil : Motion.navigate) { proxy.scrollTo(row, anchor: .center) } }
+                .onChange(of: panel.row) { row in withAnimation(reduceMotion ? nil : Motion.navigate) { proxy.scrollTo(row, anchor: .center) } }
             }
             InputHintsBar(tv: tv, set: topShelfHints(panel), note: "Changes refresh the shelf")
         }

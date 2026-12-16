@@ -397,7 +397,7 @@ struct SettingsSheet: View {
             Text("SETTINGS").font(.tv(.caption2, emphasized: true)).tracking(1.6).opacity(0.5)
             Image(systemName: section.symbol)
                 .font(.system(size: 130, weight: .regular))
-                .contentTransition(.symbolEffect(.replace))
+                .contentTransition(.opacity)
                 .frame(width: 300, height: 300)
                 // A plain tile, not glass: Settings sits on a frosted backdrop, and glass there would read flat.
                 .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 72, style: .continuous))
@@ -740,6 +740,6 @@ struct SettingSwitch: View {
                 Circle().fill(.white).frame(width: 28, height: 28).padding(4)
                     .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
             }
-            .animation(.snappy(duration: 0.2), value: on)
+            .animation(.easeOut(duration: 0.2), value: on)
     }
 }

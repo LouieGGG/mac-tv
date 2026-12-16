@@ -16,7 +16,9 @@ struct Profile: Codable, Identifiable, Equatable {
 
     @MainActor
     var websiteDataStore: WKWebsiteDataStore {
-        store.map { WKWebsiteDataStore(forIdentifier: $0) } ?? .default()
+        // Per-profile data stores need macOS 14; on Ventura all profiles share the default store.
+        if #available(macOS 14, *), let store { return WKWebsiteDataStore(forIdentifier: store) }
+        return .default()
     }
 }
 
@@ -74,7 +76,7 @@ final class ProfileStore {
         if saved.current == id { saved.current = Profile.mainID }
         save()
         try? FileManager.default.removeItem(at: folder.appendingPathComponent("apps-\(id).json"))
-        if let store = profile.store {
+        if #available(macOS 14, *), let store = profile.store {
             // WebKit crashes removing a data store before it has started up in this launch (when no
             // website has been opened yet); asking for the default store starts it.
             _ = WKWebsiteDataStore.default()
