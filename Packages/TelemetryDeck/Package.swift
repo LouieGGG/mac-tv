@@ -6,7 +6,7 @@ import PackageDescription
 
 let package = Package(
     name: "TelemetryDeck",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v13)],
     products: [.library(name: "TelemetryDeck", targets: ["TelemetryDeck"])],
     targets: [
         .target(name: "TelemetryDeck", resources: [.copy("PrivacyInfo.xcprivacy")],

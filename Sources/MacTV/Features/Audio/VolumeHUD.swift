@@ -14,7 +14,7 @@ struct VolumeHUD: View {
         HStack(spacing: 18) {
             Image(systemName: symbol)
                 .font(.system(size: 26, weight: .semibold))
-                .contentTransition(.symbolEffect(.replace))
+                .contentTransition(.opacity)
                 .frame(width: 40)
             if let level = volume.level {
                 GeometryReader { geo in
@@ -32,7 +32,7 @@ struct VolumeHUD: View {
         .foregroundStyle(.white)
         .padding(.horizontal, 28)
         .frame(height: 72)
-        .animation(.smooth(duration: 0.2), value: volume)
+        .animation(.easeInOut(duration: 0.2), value: volume)
         .tvGlass(in: Capsule())
     }
 }

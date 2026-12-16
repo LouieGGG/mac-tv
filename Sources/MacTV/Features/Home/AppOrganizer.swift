@@ -218,8 +218,8 @@ struct AppOrganizerSheet: View {
                 }
                 .frame(height: min(550, max(280, canvas.height - 450)))
                 .onAppear { scrollToSelection(proxy) }
-                .onChange(of: tv.organizer?.selectedID) { _, _ in scrollToSelection(proxy) }
-                .onChange(of: apps.map(\.id)) { _, _ in scrollToSelection(proxy) }
+                .onChange(of: tv.organizer?.selectedID) { _ in scrollToSelection(proxy) }
+                .onChange(of: apps.map(\.id)) { _ in scrollToSelection(proxy) }
             }
 
             InputHintsBar(tv: tv, actions: [

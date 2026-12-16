@@ -331,8 +331,8 @@ struct AvoidsOnScreenKeyboard: ViewModifier {
                 reportedBottom = bottom
                 recalculate()
             }
-            .onChange(of: tv.onScreenKeyboard.isOpen) { _, _ in recalculate() }
-            .onChange(of: canvas.height) { _, _ in recalculate() }
+            .onChange(of: tv.onScreenKeyboard.isOpen) { _ in recalculate() }
+            .onChange(of: canvas.height) { _ in recalculate() }
             .animation(Motion.appear, value: lift)
     }
 

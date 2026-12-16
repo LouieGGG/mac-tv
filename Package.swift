@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "MacTV",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v13)],
     dependencies: [
         // Opt-in, anonymous usage analytics (off until the user agrees). https://telemetrydeck.com
         // Vendored in Packages/TelemetryDeck: see its Package.swift for why.

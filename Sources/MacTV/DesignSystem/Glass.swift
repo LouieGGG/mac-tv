@@ -5,17 +5,17 @@ import SwiftUI
 enum Motion {
     /// Focus moving between tiles, rows and buttons. The same curve and length as `navigate`, so a
     /// focused tile lifts in step with its row scrolling, instead of moving on its own.
-    static let focus = Animation.smooth(duration: 0.32)
+    static let focus = Animation.easeInOut(duration: 0.32)
     /// Scrolling between the Top Shelf, dock and grid.
-    static let navigate = Animation.smooth(duration: 0.32)
+    static let navigate = Animation.easeInOut(duration: 0.32)
     /// Sheets, toasts and pills arriving and leaving.
-    static let appear = Animation.smooth(duration: 0.35)
+    static let appear = Animation.easeInOut(duration: 0.35)
     /// Web app launch: tile expands into the starting screen (tvOS-style zoom).
-    static let launch = Animation.smooth(duration: 0.48)
+    static let launch = Animation.easeInOut(duration: 0.48)
     /// Launch overlay handing off into the loaded page.
-    static let launchExit = Animation.smooth(duration: 0.38)
+    static let launchExit = Animation.easeInOut(duration: 0.38)
     /// A control pressed: quick, settling without a bounce.
-    static let press = Animation.smooth(duration: 0.18)
+    static let press = Animation.easeInOut(duration: 0.18)
     /// Tiles following the pointer.
     static let tilt = Animation.interactiveSpring(response: 0.25, dampingFraction: 0.85)
 

@@ -474,7 +474,7 @@ struct AudioVolumeSlider: View {
                 Image(systemName: symbol)
                     .font(.system(size: 24, weight: .medium))
                     .frame(width: 36)
-                    .contentTransition(.symbolEffect(.replace))
+                    .contentTransition(.opacity)
             }
             .buttonStyle(.plain)
 
@@ -563,7 +563,7 @@ struct NavigationSoundSlider: View {
                 Image(systemName: symbol)
                     .font(.system(size: 24, weight: .medium))
                     .frame(width: 36)
-                    .contentTransition(.symbolEffect(.replace))
+                    .contentTransition(.opacity)
             }
             .buttonStyle(.plain)
 

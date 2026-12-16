@@ -183,7 +183,6 @@ struct ControlCenterView: View {
         return VStack(spacing: 12) {
             Image(systemName: "power")
                 .font(.system(size: 78, weight: .regular))
-                .symbolEffect(.bounce, value: warning)
             Text(warning ? "Press Again" : "Sleep Mac").font(.tv(.caption1))
         }
         .foregroundStyle(focused && !warning ? .black : .white)
@@ -202,7 +201,7 @@ struct ControlCenterView: View {
         return HStack(spacing: 16) {
             Image(systemName: symbol)
                 .font(.system(size: 34, weight: .medium))
-                .contentTransition(.symbolEffect(.replace))
+                .contentTransition(.opacity)
                 .frame(width: 44)
                 .opacity(on ? 1 : 0.7)
             VStack(alignment: .leading, spacing: 1) {
@@ -229,7 +228,7 @@ struct ControlCenterView: View {
         let size = (Self.column * 2 + Self.gap - Self.gap * (count - 1)) / count
         return Image(systemName: symbol)
             .font(.system(size: 34, weight: .medium))
-            .contentTransition(.symbolEffect(.replace))
+            .contentTransition(.opacity)
             .opacity(on ? 1 : 0.7)
             .foregroundStyle(focused ? .black : .white)
             .frame(width: size, height: size)

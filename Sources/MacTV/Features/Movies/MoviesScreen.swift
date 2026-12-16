@@ -913,7 +913,7 @@ struct TransportButton: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: size * 0.38, weight: .semibold))
-                .contentTransition(.symbolEffect(.replace.downUp))
+                .contentTransition(.opacity)
                 .foregroundStyle(.white)
                 .frame(width: size, height: size)
                 .tvGlass(in: Circle())
