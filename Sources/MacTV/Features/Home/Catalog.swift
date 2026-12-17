@@ -61,7 +61,30 @@ struct Service: Identifiable, Hashable {
 
 enum UserAgent {
     /// Streaming sites gate DRM and quality on the browser; present as Safari.
-    static let safari = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15"
+    /// The version is the installed Safari's: WKWebView runs that Safari's WebKit, so on Ventura
+    /// (Safari 16–18) claiming a newer Safari makes sites send scripts this WebKit can't run.
+    static let safari = safari(version: installedSafariVersion ?? "26.1")
+
+    static func safari(version: String) -> String {
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/\(version) Safari/605.1.15"
+    }
+
+    /// "16.6", "18.6", "26.1"…; nil when Safari can't be read or its version looks wrong.
+    static var installedSafariVersion: String? {
+        let plist = URL(fileURLWithPath: "/Applications/Safari.app/Contents/Info.plist")
+        guard let info = NSDictionary(contentsOf: plist),
+              let version = info["CFBundleShortVersionString"] as? String else { return nil }
+        return sanitizedSafariVersion(version)
+    }
+
+    /// Major.minor of a Safari version string, or nil if it isn't one.
+    static func sanitizedSafariVersion(_ version: String) -> String? {
+        let parts = version.split(separator: ".", omittingEmptySubsequences: false)
+        guard (1...3).contains(parts.count), parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy { $0.isASCII && $0.isNumber } }),
+              let major = Int(parts[0]), major >= 13 else { return nil }
+        return parts.prefix(2).joined(separator: ".")
+    }
+
     /// youtube.com/tv only serves its 10-foot interface to TV browsers.
     static let smartTV = "Mozilla/5.0 (Linux; Tizen 2.3) AppleWebKit/538.1 (KHTML, like Gecko)Version/2.3 TV Safari/538.1"
     /// Google's sign-in turns away browsers embedded in apps ("browser unsupported"); on its
@@ -153,6 +176,8 @@ enum Catalog {
                 accent: "#E4002B", deep: "#2E050C", regions: ["US"]),
         Service(id: "tubi", name: "Tubi", kind: .web(URL(string: "https://tubitv.com")!),
                 accent: "#FA3825", deep: "#2E0805", regions: ["US"]),
+        Service(id: "xfinity", name: "Xfinity Stream", kind: .web(URL(string: "https://www.xfinity.com/stream")!),
+                accent: "#6138F5", deep: "#120A33", regions: ["US"], iconQuery: "Xfinity Stream"),
         // CA
         Service(id: "crave", name: "Crave", kind: .web(URL(string: "https://www.crave.ca")!),
                 accent: "#E50914", deep: "#2B0204", regions: ["CA"]),
