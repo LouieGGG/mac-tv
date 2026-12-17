@@ -85,6 +85,8 @@ struct AppAdderTests {
         #expect(section(of: "hotstar", in: tv) == "Included")
         #expect(section(of: "hulu", in: tv) == nil)
         #expect(section(of: "xfinity", in: tv) == nil)
+        #expect(section(of: "pbskids", in: tv) == nil)
+        #expect(section(of: "luna", in: tv) == "Suggested for you")
         #expect(tv.adderSuggestionRows.contains { if case .moreServices = $0 { return true }; return false })
 
         Catalog.suggestionRegionOverride = "GB"
@@ -101,6 +103,8 @@ struct AppAdderTests {
         tv.adder = AppAdder(tab: .suggested, row: 1, moreServicesExpanded: false)
         #expect(section(of: "hulu", in: tv) == "Suggested for you")
         #expect(section(of: "xfinity", in: tv) == "Suggested for you")
+        #expect(section(of: "pbskids", in: tv) == "Suggested for you")
+        #expect(section(of: "luna", in: tv) == "Suggested for you")
         #expect(section(of: "joyn", in: tv) == nil)
         #expect(section(of: "disney", in: tv) == "Included")
 

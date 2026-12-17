@@ -141,6 +141,10 @@ enum Catalog {
                 accent: "#F7FF1A", deep: "#2A2C05"),
         Service(id: "pluto", name: "Pluto TV", kind: .web(URL(string: "https://pluto.tv")!),
                 accent: "#FFF200", deep: "#1A1600"),
+        Service(id: "luna", name: "Amazon Luna", kind: .web(URL(string: "https://luna.amazon.com")!),
+                accent: "#9146FF", deep: "#1C0B33",
+                regions: ["US", "CA", "GB", "DE", "AT", "FR", "IT", "ES", "NL", "BE", "LU", "PL", "PT", "SE"],
+                iconQuery: "Amazon Luna"),
         // DE / AT / CH
         Service(id: "joyn", name: "Joyn", kind: .web(URL(string: "https://www.joyn.de")!),
                 accent: "#0ADEC6", deep: "#04332E", regions: ["DE", "AT", "CH"]),
@@ -178,6 +182,8 @@ enum Catalog {
                 accent: "#FA3825", deep: "#2E0805", regions: ["US"]),
         Service(id: "xfinity", name: "Xfinity Stream", kind: .web(URL(string: "https://www.xfinity.com/stream")!),
                 accent: "#6138F5", deep: "#120A33", regions: ["US"], iconQuery: "Xfinity Stream"),
+        Service(id: "pbskids", name: "PBS KIDS", kind: .web(URL(string: "https://pbskids.org/video")!),
+                accent: "#2638C4", deep: "#0A0F33", regions: ["US"], iconQuery: "PBS KIDS Video"),
         // CA
         Service(id: "crave", name: "Crave", kind: .web(URL(string: "https://www.crave.ca")!),
                 accent: "#E50914", deep: "#2B0204", regions: ["CA"]),
