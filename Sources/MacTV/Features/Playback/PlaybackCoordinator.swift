@@ -89,6 +89,16 @@ final class PlaybackCoordinator: NSObject, ObservableObject {
             notice = "The chosen browser isn't installed, so Mac TV is playing \(service.name)"
         default: break
         }
+        if ChromiumOnlySites.needsChromium(url) {
+            if let bundleID = ChromiumOnlySites.browser() {
+                let name = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID)
+                    .map { FileManager.default.displayName(atPath: $0.path).replacingOccurrences(of: ".app", with: "") }
+                    ?? "the browser"
+                playInBrowser(bundleID, name: name, service: service, url: url)
+                return
+            }
+            notice = "\(service.name) needs Google Chrome or Microsoft Edge to play"
+        }
         let targetURL = service.id == "youtube" ? (tv?.decoratedYouTubeLaunchURL(from: url) ?? url) : url
         playWebEmbedded(service, url: targetURL, notice: notice)
     }

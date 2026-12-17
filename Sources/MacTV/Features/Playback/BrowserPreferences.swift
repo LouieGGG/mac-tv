@@ -28,6 +28,25 @@ enum BrowserChoice: Hashable {
     }
 }
 
+/// Sites whose web app only starts in a Chromium browser: in the built-in WebKit they stop at a blank
+/// page (Amazon Luna supports Chrome and Edge on the Mac, not Safari). When the profile plays websites
+/// in Mac TV itself, these open in Chrome or Edge instead, as a full-screen app window.
+enum ChromiumOnlySites {
+    static let browsers = ["com.google.Chrome", "com.microsoft.edgemac", BrowserChoice.braveBundleID]
+
+    static func needsChromium(_ url: URL) -> Bool {
+        guard let host = url.host?.lowercased() else { return false }
+        return host.hasPrefix("luna.amazon.")
+    }
+
+    /// The first of `browsers` that is installed, or nil.
+    static func browser(isInstalled: (String) -> Bool = {
+        NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) != nil
+    }) -> String? {
+        browsers.first(where: isInstalled)
+    }
+}
+
 /// A browser on this Mac that can play websites.
 struct InstalledBrowser: Hashable {
     let bundleID: String
